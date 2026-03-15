@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نور الحق</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+--bg:#0b0f1a;
+--bg2:#111827;
+--bg3:#1a2234;
+--gold:#d4a843;
+--gold2:#f0c866;
+--white:#ffffff;
+--gray:#94a3b8;
+--light:#e2e8f0;
+--border:rgba(255,255,255,0.1);
+--blue:#3b82f6;
+}
+html{scroll-behavior:smooth;}
+body{
+background:var(--bg);
+color:var(--white);
+font-family:'Cairo',sans-serif;
+overflow-x:hidden;
+}
+
+/* ══ LOADER ══ */
+#loader{
+position:fixed;inset:0;
+background:var(--bg);
+z-index:9999;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;gap:28px;
+transition:opacity .8s,visibility .8s;
+}
+.ld-logo{
+font-family:'Amiri',serif;
+font-size:3.5rem;
+color:var(--gold);
+letter-spacing:.1em;
+animation:pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+.ld-bar{
+width:160px;height:2px;
+background:rgba(255,255,255,.08);
+border-radius:99px;overflow:hidden;
+}
+.ld-prog{
+height:100%;
+background:linear-gradient(90deg,var(--gold),var(--gold2));
+border-radius:99px;
+animation:prog 1.8s ease forwards;
+}
+@keyframes prog{from{width:0}to{width:100%}}
+
+/* ══ NAV ══ */
+nav{
+position:fixed;top:0;left:0;right:0;
+z-index:1000;
+padding:0 48px;
+height:70px;
+display:flex;align-items:center;justify-content:space-between;
+background:rgba(11,15,26,.95);
+backdrop-filter:blur(20px);
+border-bottom:1px solid var(--border);
+transition:all .3s;
+}
+.nav-logo{
+font-family:'Amiri',serif;
+font-size:1.5rem;
+color:var(--gold);
+cursor:pointer;
+letter-spacing:.05em;
+}
+.nav-links{
+display:flex;align-items:center;gap:2px;
+list-style:none;
+}
+.nav-links a{
+color:var(--gray);
+text-decoration:none;
+padding:8px 12px;
+font-size:.82rem;
+font-weight:500;
+border-radius:6px;
+cursor:pointer;
+transition:all .2s;
+white-space:nowrap;
+}
+.nav-links a:hover{color:var(--white);background:rgba(255,255,255,.07);}
+.nav-links a.active{color:var(--gold);background:rgba(212,168,67,.1);}
+.nav-ask{
+padding:9px 22px;
+background:var(--gold);
+color:#0b0f1a;
+border:none;border-radius:8px;
+font-family:'Cairo',sans-serif;
+font-size:.82rem;font-weight:700;
+cursor:pointer;transition:all .2s;
+margin-right:8px;
+}
+.nav-ask:hover{background:var(--gold2);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:99px;transition:.3s;}
+
+/* ══ PAGES ══ */
+.page{display:none;min-height:100vh;}
+.page.active{display:block;}
+
+/* ══ HERO ══ */
+.hero{
+min-height:100vh;
+display:flex;flex-direction:column;
+align-items:center;justify-content:center;
+text-align:center;
+padding:120px 24px 80px;
+position:relative;
+overflow:hidden;
+background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(212,168,67,.12) 0%,transparent 70%);
+}
+.hero-badge{
+display:inline-flex;align-items:center;gap:8px;
+padding:8px 18px;
+background:rgba(212,168,67,.12);
+border:1px solid rgba(212,168,67,.3);
+border-radius:99px;
+font-size:.78rem;
+color:var(--gold2);
+margin-bottom:36px;
+letter-spacing:.05em;
+animation:fadeUp .8s .2s both;
+}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--gold);border-radius:50%;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero-title{
+font-family:'Amiri',serif;
+font-size:clamp(4.5rem,12vw,9rem);
+font-weight:700;
+line-height:.95;
+color:var(--white);
+margin-bottom:8px;
+animation:fadeUp .9s .4s both;
+}
+.hero-title span{color:var(--gold);}
+.hero-sub-ar{
+font-family:'Amiri',serif;
+font-size:clamp(1.1rem,2.5vw,1.5rem);
+color:rgba(255,255,255,.5);
+margin-bottom:36px;
+letter-spacing:.3em;
+animation:fadeUp .8s .5s both;
+}
+.hero-verse{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.1);
+border-radius:16px;
+padding:24px 40px;
+margin-bottom:52px;
+animation:fadeUp .8s .6s both;
+}
+.hero-verse-text{
+font-family:'Amiri',serif;
+font-size:clamp(1.2rem,2.5vw,1.6rem);
+color:var(--light);
+line-height:2;
+}
+.hero-verse-ref{
+font-size:.75rem;
+color:var(--gold);
+margin-top:8px;
+letter-spacing:.15em;
+}
+.hero-btns{
+display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+animation:fadeUp .8s .8s both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.btn-primary{
+padding:15px 36px;
+background:var(--gold);
+color:#0b0f1a;
+border:none;border-radius:10px;
+font-family:'Cairo',sans-serif;
+font-size:.9rem;font-weight:700;
+cursor:pointer;transition:all .25s;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,168,67,.35);}
+.btn-outline{
+padding:15px 36px;
+background:transparent;
+color:var(--white);
+border:2px solid rgba(255,255,255,.2);
+border-radius:10px;
+font-family:'Cairo',sans-serif;
+font-size:.9rem;font-weight:600;
+cursor:pointer;transition:all .25s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);}
+.hero-scroll{
+position:absolute;bottom:36px;
+display:flex;flex-direction:column;align-items:center;gap:8px;
+animation:fadeUp .8s 1.2s both;
+}
+.hero-scroll span{font-size:.7rem;color:rgba(255,255,255,.3);letter-spacing:.2em;}
+.scroll-line{width:1px;height:44px;background:linear-gradient(180deg,var(--gold),transparent);animation:scrollPulse 2s ease-in-out infinite;}
+@keyframes scrollPulse{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+/* ══ STATS ══ */
+.stats-section{
+display:grid;grid-template-columns:repeat(4,1fr);
+border-top:1px solid var(--border);
+border-bottom:1px solid var(--border);
+background:var(--bg2);
+}
+.stat-box{
+padding:52px 32px;
+text-align:center;
+border-left:1px solid var(--border);
+transition:background .3s;
+}
+.stat-box:last-child{border-left:none;}
+.stat-box:hover{background:rgba(212,168,67,.04);}
+.stat-num{
+font-family:'Amiri',serif;
+font-size:3.5rem;
+color:var(--gold);
+font-weight:700;
+display:block;line-height:1;
+margin-bottom:10px;
+}
+.stat-label{
+font-size:.85rem;
+color:var(--gray);
+font-weight:500;
+}
+
+/* ══ SECTION ══ */
+.section{padding:100px 64px;max-width:1320px;margin:0 auto;}
+.sec-label{
+display:inline-flex;align-items:center;gap:10px;
+font-size:.72rem;letter-spacing:.3em;
+color:var(--gold);text-transform:uppercase;
+margin-bottom:16px;
+}
+.sec-label::before{content:'';width:28px;height:1px;background:var(--gold);}
+.sec-title{
+font-family:'Amiri',serif;
+font-size:clamp(2.2rem,4vw,3.5rem);
+color:var(--white);
+font-weight:700;
+margin-bottom:16px;
+line-height:1.2;
+}
+.sec-title span{color:var(--gold);}
+.sec-desc{
+font-size:.95rem;
+color:var(--gray);
+line-height:1.9;
+max-width:520px;
+font-weight:300;
+}
+
+/* ══ FEATURE GRID ══ */
+.feat-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:1px;
+background:var(--border);
+border:1px solid var(--border);
+border-radius:16px;
+overflow:hidden;
+margin-top:56px;
+}
+.feat-card{
+background:var(--bg2);
+padding:44px 36px;
+transition:background .3s;
+cursor:pointer;
+position:relative;
+}
+.feat-card:hover{background:var(--bg3);}
+.feat-card::after{
+content:'';
+position:absolute;
+bottom:0;left:0;right:0;
+height:2px;
+background:linear-gradient(90deg,var(--gold),transparent);
+transform:scaleX(0);transform-origin:right;
+transition:transform .4s;
+}
+.feat-card:hover::after{transform:scaleX(1);transform-origin:left;}
+.feat-num{font-size:.7rem;color:var(--gold);letter-spacing:.2em;margin-bottom:24px;font-weight:600;}
+.feat-icon{
+width:48px;height:48px;
+background:rgba(212,168,67,.1);
+border:1px solid rgba(212,168,67,.2);
+border-radius:12px;
+display:flex;align-items:center;justify-content:center;
+font-size:1.3rem;
+margin-bottom:20px;
+transition:all .3s;
+}
+.feat-card:hover .feat-icon{background:rgba(212,168,67,.18);border-color:rgba(212,168,67,.4);}
+.feat-name{
+font-size:1rem;font-weight:700;
+color:var(--white);
+margin-bottom:10px;
+}
+.feat-desc{
+font-size:.83rem;
+color:var(--gray);
+line-height:1.85;
+font-weight:300;
+}
+.feat-arrow{
+position:absolute;top:44px;left:36px;
+color:var(--gold);font-size:1rem;
+opacity:0;transform:translateX(8px);
+transition:all .3s;
+}
+.feat-card:hover .feat-arrow{opacity:1;transform:translateX(0);}
+
+/* ══ PAGE HERO ══ */
+.page-hero{
+padding:120px 64px 64px;
+background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%);
+border-bottom:1px solid var(--border);
+position:relative;overflow:hidden;
+}
+.page-hero::before{
+content:'';
+position:absolute;
+top:0;right:0;
+width:600px;height:100%;
+background:radial-gradient(ellipse at right top,rgba(212,168,67,.08) 0%,transparent 60%);
+}
+.ph-eyebrow{
+font-size:.72rem;letter-spacing:.3em;
+color:var(--gold);text-transform:uppercase;
+margin-bottom:16px;
+display:flex;align-items:center;gap:10px;
+}
+.ph-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold);}
+.ph-title{
+font-family:'Amiri',serif;
+font-size:clamp(2.8rem,6vw,5rem);
+font-weight:700;
+color:var(--white);
+line-height:1.05;
+margin-bottom:18px;
+}
+.ph-title span{color:var(--gold);}
+.ph-desc{
+font-size:.95rem;
+color:var(--gray);
+line-height:1.9;
+max-width:560px;
+font-weight:300;
+}
+.ph-number{
+position:absolute;
+left:64px;bottom:20px;
+font-family:'Amiri',serif;
+font-size:9rem;
+color:rgba(255,255,255,.03);
+line-height:1;
+font-weight:700;
+}
+
+/* ══ CONTENT WRAPPER ══ */
+.content{padding:64px;max-width:1320px;margin:0 auto;}
+
+/* ══ ACCORDION ══ */
+.accord{border-top:1px solid var(--border);}
+.ac-item{border-bottom:1px solid var(--border);}
+.ac-head{
+display:grid;
+grid-template-columns:56px 1fr 40px;
+align-items:center;
+gap:16px;
+padding:28px 0;
+cursor:pointer;
+transition:background .2s;
+}
+.ac-head:hover{padding-right:12px;padding-left:12px;margin:0 -12px;background:rgba(255,255,255,.02);border-radius:8px;}
+.ac-idx{
+font-size:.7rem;
+color:var(--gold);
+letter-spacing:.15em;
+font-weight:600;
+}
+.ac-question{
+font-size:1rem;
+font-weight:600;
+color:var(--light);
+line-height:1.55;
+}
+.ac-icon{
+width:36px;height:36px;
+border:1px solid var(--border);
+border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+color:var(--gray);
+font-size:1.2rem;
+transition:all .3s;
+justify-self:end;
+flex-shrink:0;
+}
+.ac-item.open .ac-icon{
+background:var(--gold);
+border-color:var(--gold);
+color:#0b0f1a;
+transform:rotate(45deg);
+}
+.ac-item.open .ac-question{color:var(--white);}
+.ac-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.16,1,.3,1);}
+.ac-item.open .ac-body{max-height:500px;}
+.ac-text{
+padding:0 0 32px 72px;
+color:var(--gray);
+font-size:.9rem;
+line-height:2;
+font-weight:300;
+max-width:700px;
+}
+.ac-verse{
+margin-top:18px;
+padding:18px 22px;
+background:rgba(212,168,67,.07);
+border:1px solid rgba(212,168,67,.2);
+border-radius:10px;
+}
+.ac-verse p{
+font-family:'Amiri',serif;
+font-size:1.15rem;
+color:var(--gold2);
+line-height:2;
+}
+.ac-verse span{
+display:block;
+font-size:.72rem;
+color:var(--gray);
+margin-top:4px;
+letter-spacing:.12em;
+}
+
+/* ══ CARDS GRID ══ */
+.cards-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.card{
+background:var(--bg2);
+border:1px solid var(--border);
+border-radius:16px;
+padding:36px;
+transition:all .3s;
+cursor:pointer;
+}
+.card:hover{
+border-color:rgba(212,168,67,.35);
+background:var(--bg3);
+transform:translateY(-4px);
+box-shadow:0 16px 40px rgba(0,0,0,.3);
+}
+.card-tag{
+display:inline-block;
+padding:4px 12px;
+background:rgba(212,168,67,.1);
+border:1px solid rgba(212,168,67,.25);
+border-radius:99px;
+font-size:.7rem;
+color:var(--gold2);
+letter-spacing:.1em;
+margin-bottom:18px;
+font-weight:600;
+}
+.card-title{
+font-size:1.05rem;
+font-weight:700;
+color:var(--white);
+margin-bottom:12px;
+line-height:1.5;
+}
+.card-desc{
+font-size:.85rem;
+color:var(--gray);
+line-height:1.9;
+font-weight:300;
+margin-bottom:24px;
+}
+.card-link{
+display:flex;align-items:center;gap:8px;
+color:var(--gold);
+font-size:.8rem;
+font-weight:600;
+letter-spacing:.08em;
+transition:gap .25s;
+}
+.card:hover .card-link{gap:14px;}
+.card-link-line{width:24px;height:1px;background:var(--gold);transition:width .25s;}
+.card:hover .card-link-line{width:36px;}
+
+/* ══ TIMELINE ══ */
+.timeline{
+display:flex;flex-direction:column;gap:0;
+border-top:1px solid var(--border);
+}
+.tl-item{
+display:grid;
+grid-template-columns:180px 1px 1fr;
+border-bottom:1px solid var(--border);
+transition:background .3s;
+}
+.tl-item:hover{background:rgba(255,255,255,.015);}
+.tl-left{
+padding:36px 32px 36px 0;
+border-left:1px solid var(--border);
+}
+.tl-cat{
+font-size:.68rem;
+letter-spacing:.2em;
+color:var(--gold);
+text-transform:uppercase;
+margin-bottom:8px;
+font-weight:600;
+}
+.tl-emoji{font-size:1.6rem;}
+.tl-mid{
+position:relative;
+display:flex;justify-content:center;
+}
+.tl-dot{
+position:absolute;top:38px;
+width:10px;height:10px;
+background:var(--gold);
+border-radius:50%;
+border:3px solid var(--bg);
+box-shadow:0 0 0 4px rgba(212,168,67,.2);
+transform:translateX(-50%);
+left:50%;
+}
+.tl-right{padding:36px 0 36px 36px;}
+.tl-title{
+font-size:1.05rem;
+font-weight:700;
+color:var(--white);
+margin-bottom:10px;
+}
+.tl-text{
+font-size:.85rem;
+color:var(--gray);
+line-height:1.95;
+font-weight:300;
+max-width:560px;
+}
+
+/* ══ ARTICLE LIST ══ */
+.art-list{border-top:1px solid var(--border);}
+.art-item{
+display:grid;
+grid-template-columns:1fr auto;
+align-items:center;
+gap:32px;
+padding:28px 0;
+border-bottom:1px solid var(--border);
+cursor:pointer;
+transition:all .25s;
+}
+.art-item:hover{padding:28px 16px;margin:0 -16px;background:rgba(255,255,255,.02);border-radius:10px;border-color:transparent;}
+.art-tag{
+font-size:.68rem;
+letter-spacing:.18em;
+color:var(--gold);
+text-transform:uppercase;
+margin-bottom:7px;
+font-weight:600;
+}
+.art-title{
+font-size:1rem;
+font-weight:700;
+color:var(--white);
+margin-bottom:5px;
+line-height:1.5;
+}
+.art-desc{
+font-size:.83rem;
+color:var(--gray);
+font-weight:300;
+line-height:1.7;
+}
+.art-arrow{
+font-size:1.3rem;
+color:rgba(255,255,255,.15);
+transition:all .25s;
+}
+.art-item:hover .art-arrow{color:var(--gold);transform:translateX(-4px);}
+
+/* ══ VIDEOS ══ */
+.vid-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+}
+.vid-card{
+background:var(--bg2);
+border:1px solid var(--border);
+border-radius:16px;
+overflow:hidden;
+cursor:pointer;
+transition:all .3s;
+}
+.vid-card:hover{border-color:rgba(212,168,67,.35);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.3);}
+.vid-thumb{
+height:185px;
+position:relative;
+display:flex;align-items:center;justify-content:center;
+overflow:hidden;
+}
+.vid-bg{position:absolute;inset:0;}
+.vid-play{
+width:48px;height:48px;
+background:rgba(212,168,67,.9);
+border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+font-size:.9rem;color:#0b0f1a;
+position:relative;z-index:1;
+padding-right:2px;
+transition:all .3s;
+}
+.vid-card:hover .vid-play{transform:scale(1.1);background:var(--gold2);}
+.vid-time{
+position:absolute;bottom:10px;right:10px;
+font-size:.7rem;
+color:rgba(255,255,255,.7);
+background:rgba(0,0,0,.5);
+padding:3px 9px;border-radius:4px;
+z-index:1;
+}
+.vid-info{padding:22px;}
+.vid-title{
+font-size:.92rem;
+font-weight:700;
+color:var(--light);
+margin-bottom:7px;
+line-height:1.5;
+}
+.vid-meta{
+font-size:.75rem;
+color:var(--gray);
+letter-spacing:.05em;
+}
+
+/* ══ ASK FORM ══ */
+.ask-layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:80px;
+align-items:start;
+}
+.ask-info h2{
+font-family:'Amiri',serif;
+font-size:clamp(2rem,3.5vw,2.8rem);
+color:var(--white);
+line-height:1.25;
+margin-bottom:18px;
+font-weight:700;
+}
+.ask-info p{
+font-size:.9rem;
+color:var(--gray);
+line-height:2;
+font-weight:300;
+margin-bottom:36px;
+}
+.ask-quote{
+padding:24px 28px;
+background:rgba(212,168,67,.06);
+border:1px solid rgba(212,168,67,.2);
+border-radius:12px;
+}
+.ask-quote p{
+font-family:'Amiri',serif;
+font-size:1.2rem;
+color:var(--gold2);
+line-height:2;
+}
+.ask-quote span{
+display:block;
+font-size:.72rem;
+color:var(--gray);
+margin-top:6px;
+letter-spacing:.12em;
+}
+.form-group{margin-bottom:24px;}
+.form-label{
+display:block;
+font-size:.78rem;
+font-weight:600;
+color:var(--light);
+margin-bottom:9px;
+letter-spacing:.05em;
+}
+.form-input,.form-select,.form-textarea{
+width:100%;
+padding:13px 16px;
+background:var(--bg2);
+border:1px solid var(--border);
+border-radius:10px;
+color:var(--white);
+font-family:'Cairo',sans-serif;
+font-size:.9rem;
+font-weight:300;
+outline:none;
+transition:border-color .25s,background .25s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+border-color:var(--gold);
+background:rgba(212,168,67,.04);
+}
+.form-input::placeholder,.form-textarea::placeholder{color:rgba(255,255,255,.25);}
+.form-textarea{height:120px;resize:vertical;}
+.form-select option{background:var(--bg2);}
+.form-submit{
+width:100%;padding:15px;
+background:var(--gold);
+color:#0b0f1a;
+border:none;border-radius:10px;
+font-family:'Cairo',sans-serif;
+font-size:.95rem;font-weight:700;
+cursor:pointer;
+transition:all .25s;
+margin-top:8px;
+}
+.form-submit:hover{background:var(--gold2);transform:translateY(-2px);}
+
+/* ══ ABOUT ══ */
+.about-layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:80px;
+align-items:start;
+}
+.about-text h2{
+font-family:'Amiri',serif;
+font-size:clamp(2rem,3.5vw,2.8rem);
+color:var(--white);
+line-height:1.25;
+margin-bottom:20px;
+}
+.about-text p{
+font-size:.9rem;
+color:var(--gray);
+line-height:2;
+font-weight:300;
+margin-bottom:16px;
+}
+.values-list{
+display:flex;flex-direction:column;gap:1px;
+background:var(--border);
+border:1px solid var(--border);
+border-radius:14px;
+overflow:hidden;
+}
+.val-item{
+display:grid;
+grid-template-columns:44px 1fr;
+gap:16px;
+align-items:flex-start;
+padding:24px 28px;
+background:var(--bg2);
+transition:background .3s;
+}
+.val-item:hover{background:var(--bg3);}
+.val-num{
+font-size:.68rem;
+color:var(--gold);
+font-weight:700;
+letter-spacing:.15em;
+padding-top:3px;
+}
+.val-title{
+font-size:.95rem;
+font-weight:700;
+color:var(--white);
+margin-bottom:5px;
+}
+.val-sub{
+font-size:.82rem;
+color:var(--gray);
+line-height:1.75;
+font-weight:300;
+}
+
+/* ══ MODAL ══ */
+.modal-bg{
+position:fixed;inset:0;
+background:rgba(5,8,18,.88);
+backdrop-filter:blur(16px);
+z-index:5000;
+display:flex;align-items:center;justify-content:center;
+padding:24px;
+opacity:0;visibility:hidden;
+transition:all .3s;
+}
+.modal-bg.open{opacity:1;visibility:visible;}
+.modal-box{
+background:var(--bg2);
+border:1px solid rgba(255,255,255,.12);
+border-radius:20px;
+max-width:660px;width:100%;
+max-height:82vh;overflow-y:auto;
+transform:translateY(16px) scale(.98);
+transition:transform .35s cubic-bezier(.16,1,.3,1);
+}
+.modal-bg.open .modal-box{transform:translateY(0) scale(1);}
+.modal-head{
+padding:28px 36px;
+border-bottom:1px solid var(--border);
+display:flex;justify-content:space-between;align-items:center;
+}
+.modal-title{
+font-family:'Amiri',serif;
+font-size:1.35rem;
+color:var(--gold2);
+font-weight:700;
+}
+.modal-close{
+width:36px;height:36px;
+background:rgba(255,255,255,.06);
+border:1px solid var(--border);
+border-radius:8px;
+color:var(--gray);
+cursor:pointer;
+font-size:1rem;
+display:flex;align-items:center;justify-content:center;
+transition:all .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.12);color:var(--white);}
+.modal-body{padding:36px;}
+.modal-body h3{
+font-size:.75rem;
+letter-spacing:.2em;
+color:var(--gold);
+text-transform:uppercase;
+margin:24px 0 10px;
+font-weight:700;
+}
+.modal-body h3:first-child{margin-top:0;}
+.modal-body p{
+font-size:.88rem;
+color:var(--gray);
+line-height:2.1;
+font-weight:300;
+}
+.modal-verse{
+margin:16px 0;
+padding:18px 22px;
+background:rgba(212,168,67,.07);
+border:1px solid rgba(212,168,67,.2);
+border-radius:10px;
+font-family:'Amiri',serif;
+font-size:1.1rem;
+color:var(--gold2);
+line-height:2;
+}
+
+/* ══ FOOTER ══ */
+footer{
+background:var(--bg2);
+border-top:1px solid var(--border);
+position:relative;z-index:1;
+}
+.footer-main{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:52px;
+padding:64px 64px 52px;
+border-bottom:1px solid var(--border);
+max-width:1320px;margin:0 auto;
+}
+.footer-brand-name{
+font-family:'Amiri',serif;
+font-size:1.6rem;
+color:var(--gold);
+display:block;
+margin-bottom:12px;
+}
+.footer-brand-text{
+font-size:.83rem;
+color:var(--gray);
+line-height:1.9;
+font-weight:300;
+max-width:260px;
+}
+.footer-col-title{
+font-size:.72rem;
+letter-spacing:.2em;
+color:var(--gray);
+text-transform:uppercase;
+font-weight:600;
+margin-bottom:18px;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{
+font-size:.85rem;
+color:rgba(255,255,255,.35);
+cursor:pointer;
+transition:color .2s;
+font-weight:300;
+}
+.footer-links a:hover{color:var(--gold2);}
+.footer-bottom{
+display:flex;justify-content:space-between;align-items:center;
+padding:22px 64px;
+max-width:1320px;margin:0 auto;
+}
+.footer-copy{font-size:.75rem;color:rgba(255,255,255,.25);letter-spacing:.05em;}
+.footer-quote{font-family:'Amiri',serif;font-size:.95rem;color:rgba(212,168,67,.4);}
+
+/* ══ SCROLL TOP ══ */
+.scroll-top{
+position:fixed;bottom:32px;left:32px;
+width:42px;height:42px;
+background:var(--bg2);
+border:1px solid rgba(212,168,67,.3);
+border-radius:10px;
+color:var(--gold);
+display:flex;align-items:center;justify-content:center;
+cursor:pointer;z-index:900;
+font-size:.95rem;
+opacity:0;visibility:hidden;
+transition:all .3s;
+}
+.scroll-top.show{opacity:1;visibility:visible;}
+.scroll-top:hover{background:var(--gold);color:#0b0f1a;transform:translateY(-2px);}
+
+/* ══ NOTIF ══ */
+.notif{
+position:fixed;bottom:32px;right:32px;
+padding:16px 24px;
+background:var(--bg2);
+border:1px solid rgba(212,168,67,.3);
+border-radius:12px;
+color:var(--light);
+font-size:.85rem;
+z-index:9000;
+display:flex;align-items:center;gap:10px;
+transform:translateY(8px);opacity:0;visibility:hidden;
+transition:all .35s;
+}
+.notif.show{transform:translateY(0);opacity:1;visibility:visible;}
+.notif-dot{width:8px;height:8px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+
+/* ══ REVEAL ══ */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease;}
+.rv.show{opacity:1;transform:translateY(0);}
+
+/* ══ SCROLLBAR ══ */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:rgba(212,168,67,.3);border-radius:99px;}
+::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:1100px){
+.stats-section{grid-template-columns:repeat(2,1fr);}
+.feat-grid{grid-template-columns:repeat(2,1fr);}
+.cards-3{grid-template-columns:repeat(2,1fr);}
+.vid-grid{grid-template-columns:repeat(2,1fr);}
+.footer-main{grid-template-columns:1fr 1fr;gap:36px;}
+.tl-item{grid-template-columns:1fr;display:block;}
+.tl-mid{display:none;}
+.tl-left{border-left:none;border-bottom:1px solid var(--border);padding:24px 0;}
+.tl-right{padding:24px 0;}
+}
+@media(max-width:768px){
+nav{padding:0 20px;}
+.nav-links{
+display:none;
+position:fixed;inset:0;top:70px;
+background:var(--bg);
+flex-direction:column;
+align-items:center;justify-content:center;
+gap:24px;z-index:999;
+}
+.nav-links.open{display:flex;}
+.nav-links a{font-size:1.1rem;padding:12px 24px;}
+.nav-ask{display:none;}
+.hamburger{display:flex;}
+.section{padding:60px 24px;}
+.content{padding:40px 24px;}
+.page-hero{padding:100px 24px 48px;}
+.ph-number{display:none;}
+.stats-section{grid-template-columns:1fr 1fr;}
+.stat-box{padding:36px 20px;}
+.feat-grid{grid-template-columns:1fr;}
+.cards-2,.cards-3{grid-template-columns:1fr;}
+.vid-grid{grid-template-columns:1fr;}
+.ask-layout,.about-layout{grid-template-columns:1fr;gap:48px;}
+.footer-main{grid-template-columns:1fr;padding:40px 24px;}
+.footer-bottom{flex-direction:column;gap:10px;padding:18px 24px;text-align:center;}
+.hero{padding:100px 20px 70px;}
+.scroll-top{left:16px;bottom:16px;}
+.notif{left:16px;right:16px;bottom:16px;}
+.ac-head{grid-template-columns:44px 1fr 36px;gap:10px;}
+.ac-text{padding-left:54px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+<div class="ld-logo">نور الحق</div>
+<div class="ld-bar"><div class="ld-prog"></div></div>
+</div>
+
+<!-- SCROLL TOP -->
+<button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- NOTIF -->
+<div class="notif" id="notif">
+<div class="notif-dot"></div>
+<span>تم إرسال سؤالك بنجاح — سنرد عليك قريباً</span>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+<div class="nav-logo" onclick="goPage('home')">نور الحق</div>
+<ul class="nav-links" id="navLinks">
+<li><a onclick="goPage('home')" data-page="home">الرئيسية</a></li>
+<li><a onclick="goPage('doubts')" data-page="doubts">الشبهات</a></li>
+<li><a onclick="goPage('evidences')" data-page="evidences">أدلة الإسلام</a></li>
+<li><a onclick="goPage('prophecy')" data-page="prophecy">النبوة</a></li>
+<li><a onclick="goPage('critique')" data-page="critique">نقد الأديان</a></li>
+<li><a onclick="goPage('articles')" data-page="articles">مقالات</a></li>
+<li><a onclick="goPage('videos')" data-page="videos">فيديوهات</a></li>
+<li><a onclick="goPage('about')" data-page="about">من نحن</a></li>
+</ul>
+<button class="nav-ask" onclick="goPage('ask')">اسأل سؤالاً</button>
+<div class="hamburger" id="hamburger" onclick="toggleNav()">
+<span></span><span></span><span></span>
+</div>
+</nav>
+
+<!-- MODAL -->
+<div class="modal-bg" id="modalBg" onclick="closeModal(event)">
+<div class="modal-box">
+<div class="modal-head">
+<div class="modal-title" id="modalTitle"></div>
+<button class="modal-close" onclick="closeModal()">✕</button>
+</div>
+<div class="modal-body" id="modalBody"></div>
+</div>
+</div>
+
+<!-- ████████████ HOME ████████████ -->
+<div class="page active" id="page-home">
+
+<section class="hero">
+<div class="hero-badge">منصة الدفاع عن الإسلام بالعلم والحكمة</div>
+<h1 class="hero-title">نور <span>الحق</span></h1>
+<p class="hero-sub-ar">NUR AL — HAQ</p>
+<div class="hero-verse">
+<div class="hero-verse-text">﴿ وَقُلْ جَاءَ الْحَقُّ وَزَهَقَ الْبَاطِلُ إِنَّ الْبَاطِلَ كَانَ زَهُوقًا ﴾</div>
+<div class="hero-verse-ref">سورة الإسراء — الآية ٨١</div>
+</div>
+<div class="hero-btns">
+<button class="btn-primary" onclick="goPage('evidences')">استكشف الأدلة</button>
+<button class="btn-outline" onclick="goPage('doubts')">الشبهات والردود</button>
+</div>
+<div class="hero-scroll">
+<span>اكتشف</span>
+<div class="scroll-line"></div>
+</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section rv">
+<div class="stat-box">
+<span class="stat-num" data-target="150">0</span>
+<div class="stat-label">شبهة مردود عليها</div>
+</div>
+<div class="stat-box">
+<span class="stat-num" data-target="80">0</span>
+<div class="stat-label">مقال علمي</div>
+</div>
+<div class="stat-box">
+<span class="stat-num" data-target="50">0</span>
+<div class="stat-label">فيديو تعليمي</div>
+</div>
+<div class="stat-box">
+<span class="stat-num" data-target="10000">0</span>
+<div class="stat-label">زائر شهرياً</div>
+</div>
+</div>
+
+<!-- FEATURES -->
+<div class="section">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:0;">
+<div>
+<div class="sec-label">ما نقدمه</div>
+<h2 class="sec-title">منصة <span>شاملة</span><br>للدفاع عن الإسلام</h2>
+</div>
+<p class="sec-desc">نقدم الردود العلمية والعقلية على الشبهات ونثبت صحة الإسلام بالحجة والدليل والمنطق السليم البعيد عن العاطفة</p>
+</div>
+
+<div class="feat-grid rv">
+<div class="feat-card" onclick="goPage('doubts')">
+<div class="feat-num">٠١</div>
+<div class="feat-icon">🛡️</div>
+<div class="feat-name">الرد على الشبهات</div>
+<div class="feat-desc">ردود علمية موثقة على أشهر الشبهات المثارة حول الإسلام والقرآن الكريم والسنة النبوية الشريفة</div>
+<div class="feat-arrow">←</div>
+</div>
+<div class="feat-card" onclick="goPage('evidences')">
+<div class="feat-num">٠٢</div>
+<div class="feat-icon">📖</div>
+<div class="feat-name">أدلة صحة الإسلام</div>
+<div class="feat-desc">براهين علمية وتاريخية وعقلية تثبت أن الإسلام هو الدين الحق المنزل من عند الله تعالى</div>
+<div class="feat-arrow">←</div>
+</div>
+<div class="feat-card" onclick="goPage('prophecy')">
+<div class="feat-num">٠٣</div>
+<div class="feat-icon">⭐</div>
+<div class="feat-name">نبوة الرسول ﷺ</div>
+<div class="feat-desc">المعجزات والنبوءات التي تثبت نبوة محمد ﷺ بالعلم والتاريخ والمنطق العقلي السليم</div>
+<div class="feat-arrow">←</div>
+</div>
+<div class="feat-card" onclick="goPage('critique')">
+<div class="feat-num">٠٤</div>
+<div class="feat-icon">🔬</div>
+<div class="feat-name">نقد الأديان</div>
+<div class="feat-desc">دراسة موضوعية للأديان الأخرى بالحجة والدليل التاريخي والعقلي مع احترام أصحابها</div>
+<div class="feat-arrow">←</div>
+</div>
+<div class="feat-card" onclick="goPage('articles')">
+<div class="feat-num">٠٥</div>
+<div class="feat-icon">✍️</div>
+<div class="feat-name">مقالات ودراسات</div>
+<div class="feat-desc">دراسات معمقة في علم الكلام والفلسفة الإسلامية والإعجاز العلمي والحضارة الإسلامية</div>
+<div class="feat-arrow">←</div>
+</div>
+<div class="feat-card" onclick="goPage('ask')">
+<div class="feat-num">٠٦</div>
+<div class="feat-icon">💬</div>
+<div class="feat-name">اسأل المختصين</div>
+<div class="feat-desc">أرسل سؤالك أو شبهتك ليجيب عليها متخصصون في العقيدة والدراسات الإسلامية المقارنة</div>
+<div class="feat-arrow">←</div>
+</div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-main">
+<div>
+<span class="footer-brand-name">نور الحق</span>
+<p class="footer-brand-text">منصة متخصصة في الدفاع عن الإسلام والرد على الشبهات بالعلم والحكمة والبرهان</p>
+</div>
+<div>
+<div class="footer-col-title">الصفحات</div>
+<ul class="footer-links">
+<li><a onclick="goPage('home')">الرئيسية</a></li>
+<li><a onclick="goPage('doubts')">الشبهات</a></li>
+<li><a onclick="goPage('evidences')">أدلة الإسلام</a></li>
+<li><a onclick="goPage('prophecy')">النبوة</a></li>
+</ul>
+</div>
+<div>
+<div class="footer-col-title">المحتوى</div>
+<ul class="footer-links">
+<li><a onclick="goPage('critique')">نقد الأديان</a></li>
+<li><a onclick="goPage('articles')">مقالات</a></li>
+<li><a onclick="goPage('videos')">فيديوهات</a></li>
+<li><a onclick="goPage('ask')">اسأل</a></li>
+</ul>
+</div>
+<div>
+<div class="footer-col-title">آية اليوم</div>
+<p style="font-family:'Amiri',serif;font-size:1.1rem;color:rgba(212,168,67,.7);line-height:2.2;">﴿ إِنَّ الدِّينَ عِندَ اللَّهِ الْإِسْلَامُ ﴾</p>
+<p style="font-size:.72rem;color:var(--gray);margin-top:5px;letter-spacing:.1em;">آل عمران — الآية ١٩</p>
+</div>
+</div>
+<div class="footer-bottom">
+<span class="footer-copy">© ٢٠٢٤ نور الحق — جميع الحقوق محفوظة</span>
+<span class="footer-quote">﴿ وَاللَّهُ غَالِبٌ عَلَىٰ أَمْرِهِ ﴾</span>
+</div>
+</footer>
+</div>
+
+<!-- ████████████ DOUBTS ████████████ -->
+<div class="page" id="page-doubts">
+<div class="page-hero">
+<div class="ph-eyebrow">دفاع عن الإسلام</div>
+<h1 class="ph-title">الشبهات <span>والردود</span></h1>
+<p class="ph-desc">ردود علمية وعقلية موثقة على أشهر الشبهات المثارة حول الإسلام والقرآن الكريم والسنة النبوية</p>
+<div class="ph-number">٠١</div>
+</div>
+<div class="content">
+<div class="accord rv">
+
+<div class="ac-item">
+<div class="ac-head" onclick="toggleAc(this)">
+<span class="ac-idx">٠١</span>
+<span class="ac-question">لماذا يسمح الإسلام بتعدد الزوجات؟</span>
+<div class="ac-icon">+</div>
+</div>
+<div class="ac-body">
+<div class="ac-text">
+<p>الإسلام أباح تعدد الزوجات بشرط العدل التام، وهو رخصة لا فريضة. الحكمة منه كفالة الأرامل والمحتاجين والحفاظ على النسب. وأنبياء التوراة كسليمان وداود عليهما السلام كانت لديهم زوجات عديدة دون نكير.</p>
+<div class="ac-verse">
+<p>﴿ فَإِنْ خِفْتُمْ أَلَّا تَعْدِلُوا فَوَاحِدَةً ﴾</p>
+<span>سورة النساء — الآية ٣</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="ac-item">
+<div class="ac-head" onclick="toggleAc(this)">
+<span class="ac-idx">٠٢</span>
+<span class="ac-question">هل القرآن كلام بشر وليس وحياً إلهياً؟</span>
+<div class="ac-icon">+</div>
+</div>
+<div class="ac-body">
+<div class="ac-text">
+<p>القرآن أعجز فصحاء العرب طوال ١٤ قرناً. يتضمن حقائق علمية لم تُكتشف إلا حديثاً وأخباراً غيبية تحققت بدقة. نبي أمي لم يقرأ ولم يكتب أنتج أعظم كتاب في تاريخ البشرية. التحدي قائم حتى اليوم.</p>
+<div class="ac-verse">
+<p>﴿ قُل لَّئِنِ اجْتَمَعَتِ الْإِنسُ وَالْجِنُّ عَلَىٰ أَن يَأْتُوا بِمِثْلِ هَٰذَا الْقُرْآنِ لَا يَأْتُونَ بِمِثْلِهِ ﴾</p>
+<span>سورة الإسراء — الآية ٨٨</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="ac-item">
+<div class="ac-head" onclick="toggleAc(this)">
+<span class="ac-idx">٠٣</span>
+<span class="ac-question">هل انتشر الإسلام بالسيف والإكراه؟</span>
+<div class="ac-icon">+</div>
+</div>
+<div class="ac-body">
+<div class="ac-text">
+<p>إندونيسيا أكبر دولة إسلامية في العالم دخلها الإسلام عبر التجار دون غزو عسكري. وكذلك ماليزيا وأجزاء واسعة من أفريقيا. المناطق المفتوحة كمصر والشام بقيت فيها أقليات مسيحية ويهودية لقرون بموجب عهود مكتوبة.</p>
+<div class="ac-verse">
+<p>﴿ لَا إِكْرَاهَ فِي الدِّينِ قَد تَّبَيَّنَ الرُّشْدُ مِنَ الْغَيِّ ﴾</p>
+<span>سورة البقرة — الآية ٢٥٦</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="ac-item">
+<div class="ac-head" onclick="toggleAc(this)">
+<span class="ac-idx">٠٤</span>
+<span class="ac-question">لماذا يُلزم الإسلام المرأة بالحجاب؟</span>
+<div class="ac-icon">+</div>
+</div>
+<div class="ac-body">
+<div class="ac-text">
+<p>الإسلام منح المرأة حق الميراث والطلاق وتملك المال والعمل المستقل قبل أن تعرف الحضارة الغربية ذلك بقرون. الحجاب فريضة دينية لصون المرأة وتكريمها، والإسلام أنقذها من عصر كانت فيه تُدفن حية وتُباع كالسلعة.</p>
+</div>
+</div>
+</div>
+
+<div class="ac-item">
+<div class="ac-head" onclick="toggleAc(this)">
+<span class="ac-idx">٠٥</span>
+<span class="ac-question">لماذا يأمر الإسلام بالجهاد والقتال؟</span>
+<div class="ac-icon">+</div>
+</div>
+<div class="ac-body">
+<div class="ac-text">
+<p>الجهاد في الإسلام أنواع: جهاد النفس وجهاد الكلمة والدفاع عن المظلومين. الإسلام حرّم قتل المدنيين والأطفال والشيوخ وأمر بحماية الكنائس والمعابد. الجهاد العسكري يشبه تماماً مفهوم "الحرب العادلة" في القانون الدولي.</p>
+</div>
+</div>
+</div>
+
+<div class="ac-item">
+<div class="ac-head" onclick="toggleAc(this)">
+<span class="ac-idx">٠٦</span>
+<span class="ac-question">لماذا يحرم الإسلام الخمر والخنزير؟</span>
+<div class="ac-icon">+</div>
+</div>
+<div class="ac-body">
+<div class="ac-text">
+<p>منظمة الصحة العالمية تؤكد أن ٣ ملايين شخص يموتون سنوياً بسبب الكحول. الخمر تُفسد العقل أثمن ما في الإنسان. والخنزير يحمل طفيليات وأمراضاً موثقة علمياً. الإسلام سبق العلم الحديث بهذه التحريمات بقرون.</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<footer><div class="footer-bottom" style="max-width:1320px;margin:0 auto;padding:22px 64px;"><span class="footer-copy">© ٢٠٢٤ نور الحق</span><span class="footer-quote">﴿ وَقُلْ جَاءَ الْحَقُّ ﴾</span></div></footer>
+</div>
+
+<!-- ████████████ EVIDENCES ████████████ -->
+<div class="page" id="page-evidences">
+<div class="page-hero">
+<div class="ph-eyebrow">البرهان والدليل</div>
+<h1 class="ph-title">أدلة صحة <span>الإسلام</span></h1>
+<p class="ph-desc">براهين علمية وعقلية وتاريخية تثبت أن الإسلام هو الدين الحق المنزل من عند الله تعالى</p>
+<div class="ph-number">٠٢</div>
+</div>
+<div class="content">
+<div class="cards-3 rv">
+<div class="card" onclick="openModal('ijaz')">
+<div class="card-tag">إعجاز علمي</div>
+<div class="card-title">الإعجاز العلمي في القرآن الكريم</div>
+<div class="card-desc">حقائق علمية دقيقة أشار إليها القرآن قبل اكتشافها بقرون من تمدد الكون إلى مراحل الجنين</div>
+<div class="card-link"><span>اقرأ المزيد</span><div class="card-link-line"></div></div>
+</div>
+<div class="card" onclick="openModal('logic')">
+<div class="card-tag">فلسفي وعقلي</div>
+<div class="card-title">وجود الله — الدليل العقلي</div>
+<div class="card-desc">دليل السببية والانتظام الكوني والثوابت الفيزيائية تثبت وجود خالق حكيم مصمم</div>
+<div class="card-link"><span>اقرأ المزيد</span><div class="card-link-line"></div></div>
+</div>
+<div class="card" onclick="openModal('quran')">
+<div class="card-tag">إعجاز وحفظ</div>
+<div class="card-title">حفظ القرآن — معجزة لا مثيل لها</div>
+<div class="card-desc">الكتاب الوحيد الذي لم يتغير فيه حرف واحد منذ ١٤ قرناً ويحفظه ملايين البشر</div>
+<div class="card-link"><span>اقرأ المزيد</span><div class="card-link-line"></div></div>
+</div>
+<div class="card" onclick="openModal('history')">
+<div class="card-tag">تاريخي وحضاري</div>
+<div class="card-title">الإسلام والحضارة الإنسانية</div>
+<div class="card-desc">كيف أنقذ المسلمون العلوم وطوروها وأضاءوا ظلام أوروبا في القرون الوسطى</div>
+<div class="card-link"><span>اقرأ المزيد</span><div class="card-link-line"></div></div>
+</div>
+<div class="card" onclick="openModal('spread')">
+<div class="card-tag">إحصائي</div>
+<div class="card-title">الإسلام الأسرع انتشاراً في العالم</div>
+<div class="card-desc">١.٩ مليار مسلم والإسلام أسرع الأديان نمواً في الغرب والعالم دون أي إكراه</div>
+<div class="card-link"><span>اقرأ المزيد</span><div class="card-link-line"></div></div>
+</div>
+<div class="card" onclick="openModal('morality')">
+<div class="card-tag">أخلاقي</div>
+<div class="card-title">منظومة الإسلام الأخلاقية</div>
+<div class="card-desc">منظومة شاملة تنظم علاقة الإنسان بربه ونفسه ومجتمعه أعلنها الإسلام قبل قرون</div>
+<div class="card-link"><span>اقرأ المزيد</span><div class="card-link-line"></div></div>
+</div>
+</div>
+</div>
+<footer><div class="footer-bottom" style="max-width:1320px;margin:0 auto;padding:22px 64px;"><span class="footer-copy">© ٢٠٢٤ نور الحق</span><span class="footer-quote">﴿ سَنُرِيهِمْ آيَاتِنَا فِي الْآفَاقِ ﴾</span></div></footer>
+</div>
+
+<!-- ████████████ PROPHECY ████████████ -->
+<div class="page" id="page-prophecy">
+<div class="page-hero">
+<div class="ph-eyebrow">الرسالة المحمدية</div>
+<h1 class="ph-title">نبوة الرسول <span>ﷺ</span></h1>
+<p class="ph-desc">الأدلة والمعجزات التي تثبت نبوة سيدنا محمد ﷺ بالعلم والتاريخ والمنطق</p>
+<div class="ph-number">٠٣</div>
+</div>
+<div class="content">
+<div class="timeline rv">
+<div class="tl-item">
+<div class="tl-left"><div class="tl-cat">المعجزة الكبرى</div><div class="tl-emoji">📖</div></div>
+<div class="tl-mid"><div class="tl-dot"></div></div>
+<div class="tl-right">
+<div class="tl-title">القرآن الكريم — المعجزة الخالدة</div>
+<div class="tl-text">نبي أمي لم يقرأ ولم يكتب أتى بكتاب يعجز عنه البشر جميعاً، فيه إعجاز لغوي وعلمي وغيبي لا يمكن أن يكون من صنع بشر. التحدي لا يزال قائماً بعد أربعة عشر قرناً.</div>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-left"><div class="tl-cat">إعجاز علمي</div><div class="tl-emoji">🔭</div></div>
+<div class="tl-mid"><div class="tl-dot"></div></div>
+<div class="tl-right">
+<div class="tl-title">الأخبار العلمية الصحيحة</div>
+<div class="tl-text">أخبر ﷺ بحقائق علمية لم تُكتشف إلا في العصر الحديث: تكوين الجنين بمراحله الدقيقة، طبقات الغلاف الجوي، خاصية الماء في تكوين الحياة، وتمدد الكون.</div>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-left"><div class="tl-cat">نبوءات</div><div class="tl-emoji">🔮</div></div>
+<div class="tl-mid"><div class="tl-dot"></div></div>
+<div class="tl-right">
+<div class="tl-title">النبوءات التي تحققت</div>
+<div class="tl-text">تنبأ ﷺ بفتح القسطنطينية وانتشار الإسلام وظهور الفتن الكبرى، وكلها تحققت بدقة مذهلة على مدار قرون متعاقبة.</div>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-left"><div class="tl-cat">معجزات حسية</div><div class="tl-emoji">✨</div></div>
+<div class="tl-mid"><div class="tl-dot"></div></div>
+<div class="tl-right">
+<div class="tl-title">المعجزات المشهودة</div>
+<div class="tl-text">انشقاق القمر ونبع الماء من بين أصابعه وتسبيح الطعام في يده — شهد عليها الآلاف من الصحابة رضوان الله عليهم وهم أكثر من أن يُتهموا بالتواطؤ.</div>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-left"><div class="tl-cat">الكتب السابقة</div><div class="tl-emoji">📜</div></div>
+<div class="tl-mid"><div class="tl-dot"></div></div>
+<div class="tl-right">
+<div class="tl-title">البشارات في التوراة والإنجيل</div>
+<div class="tl-text">التوراة والإنجيل يحملان بشارات صريحة بنبي من العرب اسمه أحمد. قال تعالى: ﴿ يَجِدُونَهُ مَكْتُوبًا عِندَهُمْ فِي التَّوْرَاةِ وَالْإِنجِيلِ ﴾. وأسلم كثير من علماء أهل الكتاب عند مقارنتهم.</div>
+</div>
+</div>
+<div class="tl-item">
+<div class="tl-left"><div class="tl-cat">السيرة الشريفة</div><div class="tl-emoji">💎</div></div>
+<div class="tl-mid"><div class="tl-dot"></div></div>
+<div class="tl-right">
+<div class="tl-title">شهادة الأعداء قبل المحبين</div>
+<div class="tl-text">حتى أعداؤه شهدوا بصدقه وأمانته قبل الإسلام ولقبوه الصادق الأمين. لم يستفد مادياً من الدعوة ومات ودرعه مرهونة عند يهودي. الكذاب لا يبني مثل هذا الصرح العظيم.</div>
+</div>
+</div>
+</div>
+</div>
+<footer><div class="footer-bottom" style="max-width:1320px;margin:0 auto;padding:22px 64px;"><span class="footer-copy">© ٢٠٢٤ نور الحق</span><span class="footer-quote">﴿ وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ ﴾</span></div></footer>
+</div>
+
+<!-- ████████████ CRITIQUE ████████████ -->
+<div class="page" id="page-critique">
+<div class="page-hero">
+<div class="ph-eyebrow">دراسة مقارنة</div>
+<h1 class="ph-title">نقد <span>الأديان</span></h1>
+<p class="ph-desc">دراسة موضوعية للأديان الأخرى بالحجة والدليل التاريخي والعقلي مع احترام أصحابها</p>
+<div class="ph-number">٠٤</div>
+</div>
+<div class="content">
+<div class="cards-2 rv">
+<div class="card" onclick="openModal('christianity')">
+<div class="card-tag">نقد مسيحي</div>
+<div class="card-title">المسيحية — التثليث وعقيدة الصلب</div>
+<div class="card-desc">دراسة نقدية لعقيدة التثليث وصلب المسيح من منظور عقلي وتاريخي وكتابي مقارن بالمصادر الأصلية</div>
+<div class="card-link"><span>اقرأ الدراسة</span><div class="card-link-line"></div></div>
+</div>
+<div class="card" onclick="openModal('judaism')">
+<div class="card-tag">نقد يهودي</div>
+<div class="card-title">اليهودية — الشعب المختار والتحريف</div>
+<div class="card-desc">نقد موضوعي لعقيدة الشعب المختار والتحريفات الموثقة التي طالت التوراة عبر التاريخ</div>
+<div class="card-link"><span>اقرأ الدراسة</span><div class="card-link-line"></div></div>
+</div>
+<div class="card" onclick="openModal('atheism')">
+<div class="card-tag">رد على الإلحاد</div>
+<div class="card-title">الإلحاد — الرد العلمي والفلسفي</div>
+<div class="card-desc">رد علمي وفلسفي متين يثبت أن العلم الحديث يدعم الإيمان لا يهدمه وأن الإلحاد لا يصمد أمام المنطق</div>
+<div class="card-link"><span>اقرأ الدراسة</span><div class="card-link-line"></div></div>
+</div>
+<div class="card" onclick="openModal('hinduism')">
+<div class="card-tag">نقد هندوسي</div>
+<div class="card-title">الهندوسية والبوذية</div>
+<div class="card-desc">تحليل موضوعي لفلسفة الهندوسية والبوذية ونظام الطبقات ومقارنتها بالرؤية الإسلامية</div>
+<div class="card-link"><span>اقرأ الدراسة</span><div class="card-link-line"></div></div>
+</div>
+</div>
+</div>
+<footer><div class="footer-bottom" style="max-width:1320px;margin:0 auto;padding:22px 64px;"><span class="footer-copy">© ٢٠٢٤ نور الحق</span><span class="footer-quote">﴿ قُلْ هَاتُوا بُرْهَانَكُمْ ﴾</span></div></footer>
+</div>
+
+<!-- ████████████ ARTICLES ████████████ -->
+<div class="page" id="page-articles">
+<div class="page-hero">
+<div class="ph-eyebrow">القراءة والبحث</div>
+<h1 class="ph-title"><span>مقالات</span> ودراسات</h1>
+<p class="ph-desc">دراسات معمقة في العقيدة والإعجاز والفلسفة الإسلامية والتاريخ</p>
+<div class="ph-number">٠٥</div>
+</div>
+<div class="content">
+<div class="art-list rv">
+<div class="art-item">
+<div>
+<div class="art-tag">إعجاز علمي</div>
+<div class="art-title">الإعجاز العلمي في خلق الإنسان</div>
+<div class="art-desc">كيف وصف القرآن مراحل تكوين الجنين بدقة مذهلة قبل اكتشاف المجهر بألف سنة</div>
+</div>
+<div class="art-arrow">←</div>
+</div>
+<div class="art-item">
+<div>
+<div class="art-tag">فلسفة</div>
+<div class="art-title">دليل الوجود — هل الله موجود؟</div>
+<div class="art-desc">رحلة فلسفية في إثبات وجود الله عبر دليل السببية والانتظام الكوني والثوابت الفيزيائية</div>
+</div>
+<div class="art-arrow">←</div>
+</div>
+<div class="art-item">
+<div>
+<div class="art-tag">تاريخ</div>
+<div class="art-title">الإسلام في الأندلس — كيف أنارت أوروبا</div>
+<div class="art-desc">الحضارة الإسلامية في الأندلس ونقل العلوم التي أشعلت النهضة الأوروبية</div>
+</div>
+<div class="art-arrow">←</div>
+</div>
+<div class="art-item">
+<div>
+<div class="art-tag">عقيدة</div>
+<div class="art-title">التوحيد — أصل جميع الأديان</div>
+<div class="art-desc">إثبات أن التوحيد هو الدين الأصلي لجميع الأنبياء وأن الشرك انحراف طارئ على الفطرة الإنسانية</div>
+</div>
+<div class="art-arrow">←</div>
+</div>
+<div class="art-item">
+<div>
+<div class="art-tag">مقارن</div>
+<div class="art-title">مقارنة الأديان — من الأقرب للحق؟</div>
+<div class="art-desc">دراسة مقارنة بين الإسلام والمسيحية واليهودية بالأدلة المنطقية والتاريخية الموثقة</div>
+</div>
+<div class="art-arrow">←</div>
+</div>
+<div class="art-item">
+<div>
+<div class="art-tag">إعجاز</div>
+<div class="art-title">الإعجاز العددي في القرآن الكريم</div>
+<div class="art-desc">تناسق رقمي مذهل في القرآن يستحيل أن يكون صدفة أو من صنع بشر عادي</div>
+</div>
+<div class="art-arrow">←</div>
+</div>
+<div class="art-item">
+<div>
+<div class="art-tag">علم كلام</div>
+<div class="art-title">الرد على نظرية التطور ومفهوم الخلق</div>
+<div class="art-desc">دراسة علمية موضوعية في ضوء نظرية التطور وموقف الإسلام منها بالدليل والحجة</div>
+</div>
+<div class="art-arrow">←</div>
+</div>
+</div>
+</div>
+<footer><div class="footer-bottom" style="max-width:1320px;margin:0 auto;padding:22px 64px;"><span class="footer-copy">© ٢٠٢٤ نور الحق</span><span class="footer-quote">﴿ اقْرَأْ بِاسْمِ رَبِّكَ ﴾</span></div></footer>
+</div>
+
+<!-- ████████████ VIDEOS ████████████ -->
+<div class="page" id="page-videos">
+<div class="page-hero">
+<div class="ph-eyebrow">المكتبة المرئية</div>
+<h1 class="ph-title">مكتبة <span>الفيديوهات</span></h1>
+<p class="ph-desc">فيديوهات تعليمية في الرد على الشبهات وإثبات صحة الإسلام</p>
+<div class="ph-number">٠٦</div>
+</div>
+<div class="content">
+<div class="vid-grid rv">
+<div class="vid-card">
+<div class="vid-thumb">
+<div class="vid-bg" style="background:linear-gradient(135deg,#071428,#0f3460);"></div>
+<div class="vid-play">▶</div>
+<div class="vid-time">٤٥ دقيقة</div>
+</div>
+<div class="vid-info">
+<div class="vid-title">الإعجاز العلمي في القرآن الكريم</div>
+<div class="vid-meta">👁 ١٢٫٥ ألف مشاهدة</div>
+</div>
+</div>
+<div class="vid-card">
+<div class="vid-thumb">
+<div class="vid-bg" style="background:linear-gradient(135deg,#12082a,#2a1060);"></div>
+<div class="vid-play">▶</div>
+<div class="vid-time">٣٠ دقيقة</div>
+</div>
+<div class="vid-info">
+<div class="vid-title">الرد على شبهة التثليث — مقارنة الأديان</div>
+<div class="vid-meta">👁 ٨٫٢ ألف مشاهدة</div>
+</div>
+</div>
+<div class="vid-card">
+<div class="vid-thumb">
+<div class="vid-bg" style="background:linear-gradient(135deg,#081a12,#0d3a22);"></div>
+<div class="vid-play">▶</div>
+<div class="vid-time">٢٥ دقيقة</div>
+</div>
+<div class="vid-info">
+<div class="vid-title">إثبات وجود الله — الدليل العلمي والعقلي</div>
+<div class="vid-meta">👁 ١٥ ألف مشاهدة</div>
+</div>
+</div>
+<div class="vid-card">
+<div class="vid-thumb">
+<div class="vid-bg" style="background:linear-gradient(135deg,#1a0a08,#3a1a0d);"></div>
+<div class="vid-play">▶</div>
+<div class="vid-time">٣٥ دقيقة</div>
+</div>
+<div class="vid-info">
+<div class="vid-title">نبوءات النبي ﷺ التي تحققت بدقة مذهلة</div>
+<div class="vid-meta">👁 ٢٠ ألف مشاهدة</div>
+</div>
+</div>
+<div class="vid-card">
+<div class="vid-thumb">
+<div class="vid-bg" style="background:linear-gradient(135deg,#18082a,#3a0a52);"></div>
+<div class="vid-play">▶</div>
+<div class="vid-time">٤٠ دقيقة</div>
+</div>
+<div class="vid-info">
+<div class="vid-title">الرد على الإلحاد — العلم والإيمان</div>
+<div class="vid-meta">👁 ١٨ ألف مشاهدة</div>
+</div>
+</div>
+<div class="vid-card">
+<div class="vid-thumb">
+<div class="vid-bg" style="background:linear-gradient(135deg,#07141e,#0f2d3c);"></div>
+<div class="vid-play">▶</div>
+<div class="vid-time">٢٠ دقيقة</div>
+</div>
+<div class="vid-info">
+<div class="vid-title">حفظ القرآن — معجزة لا مثيل لها في التاريخ</div>
+<div class="vid-meta">👁 ٩٫٥ ألف مشاهدة</div>
+</div>
+</div>
+</div>
+</div>
+<footer><div class="footer-bottom" style="max-width:1320px;margin:0 auto;padding:22px 64px;"><span class="footer-copy">© ٢٠٢٤ نور الحق</span></div></footer>
+</div>
+
+<!-- ████████████ ASK ████████████ -->
+<div class="page" id="page-ask">
+<div class="page-hero">
+<div class="ph-eyebrow">تواصل معنا</div>
+<h1 class="ph-title">اسأل <span>سؤالاً</span></h1>
+<p class="ph-desc">لديك شبهة أو سؤال؟ نحن هنا للإجابة بالعلم والحكمة والدليل</p>
+<div class="ph-number">٠٧</div>
+</div>
+<div class="content">
+<div class="ask-layout rv">
+<div class="ask-info">
+<h2>سؤالك يستحق<br>إجابة حقيقية</h2>
+<p>نتلقى أسئلتكم ونجيب عليها بعد مراجعتها من قِبل متخصصين في العقيدة والدراسات الإسلامية المقارنة. لا سؤال صغير ولا شبهة بلا رد علمي موثق.</p>
+<div class="ask-quote">
+<p>﴿ ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ ﴾</p>
+<span>سورة النحل — الآية ١٢٥</span>
+</div>
+</div>
+<div>
+<div class="form-group">
+<label class="form-label">الاسم (اختياري)</label>
+<input type="text" class="form-input" placeholder="اكتب اسمك...">
+</div>
+<div class="form-group">
+<label class="form-label">تصنيف السؤال</label>
+<select class="form-select">
+<option value="">اختر التصنيف...</option>
+<option>شبهة عقدية</option>
+<option>شبهة تاريخية</option>
+<option>شبهة علمية</option>
+<option>سؤال في العقيدة</option>
+<option>مقارنة أديان</option>
+<option>أخرى</option>
+</select>
+</div>
+<div class="form-group">
+<label class="form-label">سؤالك</label>
+<textarea class="form-textarea" placeholder="اكتب سؤالك بالتفصيل..."></textarea>
+</div>
+<button class="form-submit" onclick="submitQuestion()">إرسال السؤال</button>
+</div>
+</div>
+</div>
+<footer><div class="footer-bottom" style="max-width:1320px;margin:0 auto;padding:22px 64px;"><span class="footer-copy">© ٢٠٢٤ نور الحق</span></div></footer>
+</div>
+
+<!-- ████████████ ABOUT ████████████ -->
+<div class="page" id="page-about">
+<div class="page-hero">
+<div class="ph-eyebrow">هويتنا ورسالتنا</div>
+<h1 class="ph-title">من <span>نحن</span></h1>
+<p class="ph-desc">منصة نور الحق في خدمة الإسلام والمسلمين والباحثين عن الحق</p>
+<div class="ph-number">٠٨</div>
+</div>
+<div class="content">
+<div class="about-layout rv">
+<div class="about-text">
+<h2>نور في زمن<br>الشبهات</h2>
+<p>نور الحق منصة إسلامية متخصصة تأسست لمواجهة موجة الشبهات المتصاعدة ضد الإسلام في عصر المعلومات والانفتاح.</p>
+<p>نؤمن أن الإسلام دين يقوم على العقل والبرهان، وأن كل شبهة ترد عليها الحجة والدليل. رسالتنا تقديم هذه الحجج بأسلوب علمي واضح يصل لكل عقل يبحث عن الحق بصدق.</p>
+<p>نعتمد على القرآن الكريم والسنة الصحيحة مع الاستعانة بالعلم الحديث والمنطق العقلي والدراسات الأكاديمية المقارنة المعتمدة.</p>
+</div>
+<div class="values-list">
+<div class="val-item">
+<div class="val-num">٠١</div>
+<div>
+<div class="val-title">العلم والتوثيق</div>
+<div class="val-sub">كل رد مبني على مصادر موثقة ودراسة علمية رصينة بعيداً عن العاطفة</div>
+</div>
+</div>
+<div class="val-item">
+<div class="val-num">٠٢</div>
+<div>
+<div class="val-title">الحكمة في الحوار</div>
+<div class="val-sub">نحاور بالتي هي أحسن ونحترم العقل البشري في رحلته نحو الحق</div>
+</div>
+</div>
+<div class="val-item">
+<div class="val-num">٠٣</div>
+<div>
+<div class="val-title">الموضوعية التامة</div>
+<div class="val-sub">نعرض الحجج بأمانة ونحترم حق الإنسان في الاختيار والبحث الحر</div>
+</div>
+</div>
+<div class="val-item">
+<div class="val-num">٠٤</div>
+<div>
+<div class="val-title">الشمولية</div>
+<div class="val-sub">نغطي الشبهات العقدية والتاريخية والعلمية والأخلاقية بعمق وتفصيل</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer>
+<div class="footer-main">
+<div><span class="footer-brand-name">نور الحق</span><p class="footer-brand-text">منصة متخصصة في الدفاع عن الإسلام والرد على الشبهات بالعلم والحكمة والبرهان</p></div>
+<div><div class="footer-col-title">الصفحات</div><ul class="footer-links"><li><a onclick="goPage('home')">الرئيسية</a></li><li><a onclick="goPage('doubts')">الشبهات</a></li><li><a onclick="goPage('evidences')">أدلة الإسلام</a></li><li><a onclick="goPage('prophecy')">النبوة</a></li></ul></div>
+<div><div class="footer-col-title">المحتوى</div><ul class="footer-links"><li><a onclick="goPage('critique')">نقد الأديان</a></li><li><a onclick="goPage('articles')">مقالات</a></li><li><a onclick="goPage('videos')">فيديوهات</a></li><li><a onclick="goPage('ask')">اسأل</a></li></ul></div>
+<div><div class="footer-col-title">آية اليوم</div><p style="font-family:'Amiri',serif;font-size:1.1rem;color:rgba(212,168,67,.7);line-height:2.2;">﴿ إِنَّ الدِّينَ عِندَ اللَّهِ الْإِسْلَامُ ﴾</p><p style="font-size:.72rem;color:var(--gray);margin-top:5px;">آل عمران — الآية ١٩</p></div>
+</div>
+<div class="footer-bottom" style="max-width:1320px;margin:0 auto;padding:22px 64px;">
+<span class="footer-copy">© ٢٠٢٤ نور الحق — جميع الحقوق محفوظة</span>
+<span class="footer-quote">﴿ وَاللَّهُ غَالِبٌ عَلَىٰ أَمْرِهِ ﴾</span>
+</div>
+</footer>
+</div>
+
+<script>
+// ── LOADER ──
+window.addEventListener('load',()=>{
+setTimeout(()=>{
+const l=document.getElementById('loader');
+l.style.opacity='0';l.style.visibility='hidden';
+},1800);
+});
+
+// ── NAV ──
+window.addEventListener('scroll',()=>{
+document.getElementById('scrollTopBtn').classList.toggle('show',scrollY>400);
+reveal();
+});
+function toggleNav(){
+document.getElementById('navLinks').classList.toggle('open');
+}
+function goPage(p){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('[data-page]').forEach(x=>x.classList.remove('active'));
+document.getElementById('page-'+p).classList.add('active');
+const a=document.querySelector(`[data-page="${p}"]`);
+if(a)a.classList.add('active');
+document.getElementById('navLinks').classList.remove('open');
+window.scrollTo({top:0,behavior:'smooth'});
+setTimeout(reveal,100);
+if(p==='home')setTimeout(countUp,200);
+}
+
+// ── ACCORDION ──
+function toggleAc(h){
+const item=h.parentElement;
+const wasOpen=item.classList.contains('open');
+document.querySelectorAll('.ac-item.open').forEach(x=>x.classList.remove('open'));
+if(!wasOpen)item.classList.add('open');
+}
+
+// ── COUNTER ──
+function countUp(){
+document.querySelectorAll('.stat-num').forEach(el=>{
+const target=parseInt(el.dataset.target);
+let current=0;
+const step=target/60;
+const timer=setInterval(()=>{
+current+=step;
+if(current>=target){current=target;clearInterval(timer);}
+el.textContent=Math.floor(current).toLocaleString('ar-EG');
+},16);
+});
+}
+setTimeout(countUp,1900);
+
+// ── REVEAL ──
+function reveal(){
+document.querySelectorAll('.rv').forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight*.92)
+el.classList.add('show');
+});
+}
+setTimeout(reveal,1900);
+
+// ── MODAL DATA ──
+const modals={
+ijaz:{
+title:'الإعجاز العلمي في القرآن',
+body:`
+<h3>مراحل تكوين الجنين</h3>
+<div class="modal-verse">﴿ ثُمَّ خَلَقْنَا النُّطْفَةَ عَلَقَةً فَخَلَقْنَا الْعَلَقَةَ مُضْغَةً فَخَلَقْنَا الْمُضْغَةَ عِظَامًا ﴾</div>
+<p>وصف القرآن مراحل تكوين الجنين بدقة علمية قبل المجهر بألف سنة. الدكتور كيث مور كبير علماء التشريح في كندا قال: لو أُعطيت هذه المعلومات في القرن السابع لما كان ذلك ممكناً إلا بوحي إلهي.</p>
+<h3>تمدد الكون</h3>
+<p>قال تعالى: ﴿ وَالسَّمَاءَ بَنَيْنَاهَا بِأَيْدٍ وَإِنَّا لَمُوسِعُونَ ﴾ — أثبت إدوين هابل عام ١٩٢٩م أن الكون يتمدد وهو ما ورد في القرآن منذ ١٤ قرناً.</p>
+<h3>الماء أصل الحياة</h3>
+<p>قال تعالى: ﴿ وَجَعَلْنَا مِنَ الْمَاءِ كُلَّ شَيْءٍ حَيٍّ ﴾ — ما أكده علم البيولوجيا الحديث بعد قرون من نزول الآية الكريمة.</p>`
+},
+logic:{
+title:'الدليل العقلي على وجود الله',
+body:`
+<h3>دليل السببية الكونية</h3>
+<p>كل شيء موجود له سبب. الكون بدأ — إذن له سبب خارج حدوده. هذا السبب غير مخلوق وهو الله تعالى. الفيزياء الحديثة تؤكد أن للكون بداية زمنية وليس أزلياً.</p>
+<h3>دليل الانتظام الدقيق</h3>
+<p>الثوابت الكونية كثابت الجاذبية وسرعة الضوء مضبوطة بدقة لا تُتخيل. لو تغير ثابت الجاذبية بنسبة واحد من مليار مليار لاستحالت الحياة. هذه الدقة الفائقة تشير قطعاً إلى مصمم حكيم.</p>
+<h3>دليل الفطرة الإنسانية</h3>
+<p>الإنسان بطبيعته يشعر بوجود شيء أعلى منه ويسعى نحوه. هذه الفطرة المشتركة عند جميع الشعوب والحضارات عبر التاريخ دليل على وجود من أودعها في الإنسان.</p>`
+},
+quran:{
+title:'حفظ القرآن الكريم',
+body:`
+<h3>وعد الله المتحقق</h3>
+<div class="modal-verse">﴿ إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ ﴾</div>
+<p>بعد ١٤ قرناً لم يتغير حرف واحد في القرآن الكريم في أي نسخة في أي مكان في العالم. وعد إلهي تحقق أمام أعيننا ويشهد به المنصفون.</p>
+<h3>مقارنة مع الكتب الأخرى</h3>
+<p>الكتاب المقدس موجود في آلاف النسخ المتضاربة يعترف بها العلماء المسيحيون أنفسهم. أما القرآن فنسخة واحدة في العالم كله منذ عهد عثمان رضي الله عنه يشهد بذلك حتى المستشرقون المنصفون.</p>
+<h3>الحفظ في الصدور</h3>
+<p>ملايين يحفظون القرآن كاملاً عن ظهر قلب من الصغار إلى الكبار في كل أنحاء العالم — ظاهرة لا مثيل لها في أي كتاب في تاريخ البشرية.</p>`
+},
+history:{
+title:'الإسلام والحضارة الإنسانية',
+body:`
+<h3>العصر الذهبي الإسلامي</h3>
+<p>من القرن الثامن إلى الثالث عشر الميلادي كانت بغداد وقرطبة والقاهرة عواصم العلم والطب والفلسفة والرياضيات في العالم بأسره.</p>
+<h3>إسهامات لا تُنكر</h3>
+<p>ابن سينا أسس الطب الحديث وكتابه القانون ظل مرجعاً في أوروبا لستة قرون. الخوارزمي اخترع الجبر والخوارزميات. ابن الهيثم أسس علم البصريات. هؤلاء أسسوا الحضارة الحديثة.</p>
+<h3>نقل المعرفة لأوروبا</h3>
+<p>قال المستشرق الإيرلندي جون هايز: لولا المسلمون لظلت أوروبا في ظلام العصور الوسطى قروناً أخرى. الحضارة الغربية الحديثة تقوم على أكتاف الحضارة الإسلامية.</p>`
+},
+spread:{
+title:'انتشار الإسلام في العالم',
+body:`
+<h3>الأرقام الحقيقية</h3>
+<p>الإسلام أسرع الأديان انتشاراً في العالم. ١.٩ مليار مسلم أي ٢٥٪ من البشرية. يعتنق الإسلام سنوياً ملايين في الغرب والعالم دون أي إكراه أو ضغط.</p>
+<h3>في أمريكا وأوروبا</h3>
+<p>الإسلام أسرع الأديان نمواً في أمريكا وبريطانيا وفرنسا وألمانيا. ومعظم المعتنقين الجدد نساء غربيات متعلمات — وهو رد عملي قاطع على شبهة ظلم المرأة في الإسلام.</p>
+<h3>الحجة من الانتشار</h3>
+<p>لا يمكن لباطل أن ينتشر بهذه السرعة بين المتعلمين والعلماء لقرون متعاقبة. عدد كبير من علماء الغرب اعتنقوا الإسلام بعد تعمقهم في العلم وليس هرباً منه.</p>`
+},
+morality:{
+title:'منظومة الإسلام الأخلاقية',
+body:`
+<h3>أخلاق شاملة ومتكاملة</h3>
+<p>الإسلام جاء بمنظومة أخلاقية تنظم علاقة الإنسان بربه وبنفسه وبأسرته وبمجتمعه وبالبيئة والكون — لا مثيل لها في شمولها وترابطها المنطقي.</p>
+<h3>حقوق الإنسان قبل ١٤ قرناً</h3>
+<p>في خطبة الوداع أعلن النبي ﷺ حقوق الإنسان: حق الحياة والكرامة والملكية والعدالة والمساواة بين جميع الأجناس — قبل الإعلان الأممي لحقوق الإنسان بأربعة عشر قرناً.</p>
+<h3>شهادة المنصفين</h3>
+<p>قال المستشرق توماس كارلايل: "محمد لم يكن كذاباً. من استطاع أن يبني من خلال الكذب ما بناه محمد؟ هذا لا يكون إلا بالحق الخالص والإيمان الصادق".</p>`
+},
+christianity:{
+title:'نقد المسيحية',
+body:`
+<h3>التثليث والمنطق العقلي</h3>
+<p>عقيدة التثليث تقول: الله واحد في ثلاثة أقانيم. اللاهوتيون المسيحيون أنفسهم يعترفون بأنها "سر إلهي" لا يُفهم بالعقل — وهذا اعتراف صريح بأنها تخالف المنطق الأساسي. الحقيقة الإلهية لا يمكن أن تكون غير معقولة.</p>
+<h3>التثليث لم يرد في الإنجيل</h3>
+<p>كلمة "تثليث" لا وجود لها في الإنجيل الأصلي قط. وقال يسوع في إنجيل مرقس ١٢:٢٩: "اسمع يا إسرائيل الرب إلهنا رب واحد" — وهذا هو التوحيد الإسلامي بعينه.</p>
+<h3>إشكاليات الصلب العقلية</h3>
+<p>كيف يموت الإله؟ من كان يدير الكون لثلاثة أيام؟ وكيف يُغفر ذنب آدم بقتل الابن البريء؟ هذه أسئلة لا إجابة عليها في اللاهوت المسيحي التقليدي.</p>`
+},
+judaism:{
+title:'نقد اليهودية',
+body:`
+<h3>عقيدة الشعب المختار</h3>
+<p>اليهودية تعلم أن اليهود شعب الله المختار وباقي البشر في مرتبة أدنى. هذا يتعارض مباشرة مع مبدأ المساواة الإنسانية. الإسلام يقول: ﴿ يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُم مِّن ذَكَرٍ وَأُنثَىٰ ﴾ — البشر جميعاً متساوون.</p>
+<h3>التحريف الموثق أكاديمياً</h3>
+<p>علماء التوراة أنفسهم يعترفون بوجود أجزاء متأخرة أضيفت للتوراة. المؤرخ الأكاديمي ريتشارد فريدمان أثبت في كتابه أن التوراة مكتوبة من أربعة مصادر بشرية مختلفة ومتضاربة.</p>
+<h3>رفض الأنبياء — تناقض صريح</h3>
+<p>التوراة نفسها تذكر أن بني إسرائيل قتلوا الأنبياء وعصوا الله مراراً وتكراراً — وهذا يتناقض صراحةً مع دعوى كونهم الشعب المختار المقرب من الله.</p>`
+},
+atheism:{
+title:'الرد على الإلحاد',
+body:`
+<h3>الكون من العدم؟</h3>
+<p>قانون حفظ الطاقة الأساسي في الفيزياء يقول: لا شيء يُخلق من العدم ذاتياً. الملحد يقول الكون وُجد بلا سبب — وهذا يخالف أبسط قوانين الفيزياء التي يؤمن بها هو نفسه.</p>
+<h3>الحياة بالصدفة — محال رياضياً</h3>
+<p>العالم فريد هويل قال: احتمال نشأة الحياة بالصدفة كاحتمال أن تجمع ريح عاصفة طائرة بوينغ كاملة من أجزاء مبعثرة في مقبرة خردة. الاحتمالات الرياضية تجعل الصدفة محالة تماماً.</p>
+<h3>الأخلاق بلا إله</h3>
+<p>في الإلحاد المتسق لا يوجد معيار موضوعي للأخلاق — كل شيء نسبي ومؤقت. لكن الإنسان يؤمن فطرياً بأن الظلم شر والعدل خير — وهذا يشير إلى شارع أخلاقي مطلق خارج الإنسان.</p>`
+},
+hinduism:{
+title:'نقد الهندوسية والبوذية',
+body:`
+<h3>الآلهة المتعددة والمنطق</h3>
+<p>الهندوسية تؤمن بملايين الآلهة. العقل يقول: لو تعدد المدبرون لاختل النظام الكوني حتماً. وحدة الكون ودقة قوانينه الفيزيائية دليل قاطع على وحدة الخالق الواحد.</p>
+<h3>نظام الكاست — ظلم مؤسسي</h3>
+<p>نظام الطبقات الهندوسي يقسم البشر بالميلاد لطبقات أعلاها البراهمة وأدناها المنبوذون — وهذا ظلم صريح يتعارض مع الكرامة الإنسانية. الإسلام أعلن المساواة قبل ١٤ قرناً.</p>
+<h3>البوذية — فلسفة بلا إله</h3>
+<p>بوذا لم يدّع النبوة ولم يقدم إثباتاً لتعاليمه. والبوذية الأصيلة لا تعترف بإله خالق مما يجعلها فلسفة لا ديناً بالمعنى الكامل ولا تجيب على السؤال الجوهري: من أوجدنا ولماذا؟</p>`
+}
+};
+
+function openModal(id){
+const d=modals[id];if(!d)return;
+document.getElementById('modalTitle').textContent=d.title;
+document.getElementById('modalBody').innerHTML=d.body;
+document.getElementById('modalBg').classList.add('open');
+document.body.style.overflow='hidden';
+}
+function closeModal(e){
+if(!e||e.target===document.getElementById('modalBg')||e.target.classList.contains('modal-close')){
+document.getElementById('modalBg').classList.remove('open');
+document.body.style.overflow='';
+}
+}
+
+// ── SUBMIT ──
+function submitQuestion(){
+const n=document.getElementById('notif');
+n.classList.add('show');
+setTimeout(()=>n.classList.remove('show'),4000);
+}
+
+// ── INIT ──
+setTimeout(()=>{reveal();},1900);
+</script>
+</body>
+</html>
